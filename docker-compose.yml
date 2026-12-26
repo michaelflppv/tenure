@@ -1,0 +1,26 @@
+name: tenure
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 3000
+      APP_URL: http://localhost:3000
+      MONGO_URI: mongodb://mongo:27017/tenure
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
